@@ -1,4 +1,4 @@
-﻿/* XMAT1: a calm, readable study workspace */
+/* XMAT1: a calm, readable study workspace */
 :root { color-scheme: light; font-family: "Segoe UI", system-ui, sans-serif; color: #172e42; background: #eef4f5; }
 body { color: #172e42; background: #eef4f5; line-height: 1.65; }
 a { color: #126b72; text-underline-offset: .18em; }
@@ -49,3 +49,22 @@ body:not(:has(.layout)) > header .note { color: #654714; }
 body:not(:has(.layout)) > header nav a { display: inline-block; color: #e5f4f1; margin: .25rem .7rem .25rem 0; }
 @media (max-width: 700px) { .layout nav { position: static; } .layout nav, .layout main { padding: 18px; } main { min-height: 0; } }
 @media print { body, section { background: #fff; box-shadow: none; } .layout nav { display: none; } }
+
+/* Reusable responsive matrix, step-by-step and study-card utilities */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; margin: 12px 0; }
+.math-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; background: #eff7f5; border-left: 4px solid #5aa898; border-radius: 8px; padding: 12px 14px; margin: 12px 0; color: #163737; }
+.math-scroll p { margin: 6px 0; }
+.eq-row { display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; margin: 8px 0; min-width: max-content; }
+.eq-stack { display: flex; flex-direction: column; gap: 10px; }
+.mat, .det { display: inline-table; vertical-align: middle; padding: 2px 6px; margin: 2px 0; background: #fff; }
+.mat { border-left: 2.5px solid #133f48; border-right: 2.5px solid #133f48; border-radius: 7px; }
+.det { border-left: 2.5px solid #133f48; border-right: 2.5px solid #133f48; border-radius: 0; }
+.mat table, .det table { width: auto; border-collapse: collapse; background: transparent; margin: 0; }
+.mat td, .det td { border: 0; padding: 2px 8px; text-align: right; white-space: nowrap; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .96em; line-height: 1.45; }
+.mat td.aug { border-left: 2px solid #5aa898; padding-left: 11px; }
+.piv { display: inline-block; background: #cdebe4; color: #0c4842; border-radius: 4px; padding: 0 5px; font-weight: 700; }
+.rowop { display: inline-block; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .9em; background: #dcefeb; color: #124947; padding: 2px 8px; border-radius: 6px; font-weight: 600; white-space: nowrap; }
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: .88em; line-height: 1.15; margin: 0 2px; }
+.frac > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 3px; }
+.frac > span:last-child { padding: 0 3px; }
+@media print { .math-scroll, .table-wrap { overflow: visible; } }
